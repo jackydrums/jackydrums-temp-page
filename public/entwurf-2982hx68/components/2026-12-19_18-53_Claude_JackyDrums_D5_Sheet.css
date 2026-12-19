@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Jacky Drums — D5 component sheet (plan §5, step D5): the layout of the sheet itself.
+   The parts come from ../pages/2026-12-19_15-52_Claude_JackyDrums_D4_Pages.css, the same file as the pages.
+   Every part shows twice: in a Dark panel and in a Light panel. Each panel sets its own color-scheme,
+   and every light-dark() colour in the tokens follows the panel it is used in.
+   Sheet only: the pages never load this file.
+   ========================================================================== */
+body.sheet { display: block; }
+.sheet-head, .spec, .sheet-foot { max-width: 1440px; margin: 0 auto; padding-inline: var(--pad); }
+.sheet-head { padding-top: var(--space-7); }
+.sheet-head h1 { margin-bottom: var(--space-3); }
+.sheet-head p { max-width: 80ch; }
+.muted { color: var(--text-muted); }
+.toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-flex; align-items: center; min-height: var(--tap-min); font-weight: var(--fw-semibold); }
+
+.spec { padding-top: var(--space-8); scroll-margin-top: var(--space-4); }
+.spec-head h2 { margin-bottom: var(--space-2); }
+.spec-note { max-width: 80ch; margin: 0; color: var(--text-muted); }
+.spec-themes { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+@media (min-width: 1100px) { .spec-themes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+.panel { min-width: 0; padding: var(--space-5); border: 1px solid var(--hairline); border-radius: var(--radius-3); background: var(--grain), var(--bg); color: var(--text); }
+.panel[data-theme="dark"] { color-scheme: dark; }
+.panel[data-theme="light"] { color-scheme: light; }
+.panel-label { margin: 0 0 var(--space-5); font: var(--fw-semibold) .75rem/1 var(--font-body); letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--text-muted); }
+
+.row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6) var(--space-5); }
+.row + .row { margin-top: var(--space-7); }
+/* Form parts sit on the form's surface, as on the Kontakt page */
+.sheet .form { gap: var(--space-7); }
+.sheet .form > .row + .row { margin-top: 0; }
+.sheet .form + .row { margin-top: var(--space-7); }
+.specimen { min-width: 0; max-width: 100%; }
+.specimen > :last-child { margin-bottom: 0; }
+.specimen--wide { flex: 1 1 100%; }
+.specimen--field { width: min(100%, 14rem); }
+.specimen--card { width: min(100%, 23rem); }
+.specimen--media { width: min(100%, 10rem); }
+.tok { white-space: nowrap; }   /* a token name such as --focus never breaks after its dashes */
+.specimen--video { width: min(100%, 17rem); }
+.specimen--live { width: min(100%, 34rem); }
+.state { margin: 0 0 var(--space-2); font: var(--fw-semibold) .75rem/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+
+.sheet-foot { padding-block: var(--space-8) var(--space-7); color: var(--text-muted); font-size: var(--fs-small); }
+.sheet-foot h2 { color: var(--text); }
+.dropped { max-width: 80ch; margin: var(--space-4) 0 0; padding-left: 1.1em; }
+.dropped li + li { margin-top: var(--space-2); }
+
+/* Parts that float, stick or sit at a page edge stand still on the sheet */
+.sheet .theme-menu--static { position: static; inset: auto; display: block; width: 13rem; min-width: 0; }
+.sheet .skip--static { position: static; display: inline-block; }
+.sheet .panel .topbar, .sheet .panel .site-footer { max-width: none; margin: 0; padding-inline: 0; }
+.sheet .panel .cta { margin-top: 0; }
+/* The theme button shows the icon of its own panel's theme */
+.sheet .panel .theme-btn .i { display: none; }
+.sheet .panel[data-theme="dark"] .theme-btn .i-dark,
+.sheet .panel[data-theme="light"] .theme-btn .i-light { display: block; }
+
+/* Photos: small samples of the four shapes the pages use */
+.shape { margin: 0; }
+.shape img { width: 100%; object-fit: contain; border-radius: var(--radius-1); box-shadow: var(--shadow-photo); } /* never cut (D6-7) */
+.shape--1x1 img { aspect-ratio: 1 / 1; }
+.shape--3x4 img { aspect-ratio: 3 / 4; }
+.shape--4x3 img { aspect-ratio: 4 / 3; }
+.shape--4x5 img { aspect-ratio: 4 / 5; }

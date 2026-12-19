@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Jacky Drums — design tokens (plan §5, step D3), direction B "Studio".
+   Source of the values: design\directions\2026-12-19_15-09_Claude_JackyDrums_D2_B_Studio.html,
+   picked by the owner on 19 December 2026 ("Design B").
+
+   - One set of semantic tokens; both themes through light-dark(light, dark).
+   - Dark is the default (owner decision P2). The page sets data-theme on <html>:
+     "dark" | "light" | "system" (a no-flash script in <head> reads localStorage "jd-theme").
+   - Every text and control colour passes WCAG 2.2 AA in both themes (checked 2026-12-19:
+     text 4.5:1, lines, focus ring and button shapes 3:1). Change a colour only with a new check.
+   - Not final until it is checked against Jacky's logo (brief §6.7).
+   - In step B2 this file moves into Astro. The @font-face block below is for the plain-HTML
+     prototypes only: in Astro the Fonts API loads the fonts instead.
+   ========================================================================== */
+
+/* ---------- Fonts (prototype only; see above) ---------- */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-latin-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-opsz72-wght.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Theme switch ---------- */
+:root { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="system"] { color-scheme: light dark; }
+
+:root {
+  /* ---------- Colour: surfaces ---------- */
+  --bg:             light-dark(#F7F2EA, #1B1917);   /* paper white | warm charcoal */
+  --surface:        light-dark(#FFFDF8, #24211F);   /* cards, menus, fields */
+  --band:           light-dark(rgb(236 160 130 / .24), rgb(232 149 122 / .16)); /* sunrise hint at the top (P1) */
+  --hairline:       light-dark(rgb(35 32 29 / .14), rgb(237 230 221 / .13));    /* dividers, photo edge */
+  --hover:          light-dark(rgb(35 32 29 / .05), rgb(237 230 221 / .07));    /* hover wash on quiet controls */
+  --shadow-color:   light-dark(rgb(70 45 30 / .22), rgb(0 0 0 / .55));
+  /* A very faint grain from prototype B (added in D4). It also hides colour steps in the sunrise band.
+     Use: background: var(--grain), <band gradient>, var(--bg); */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* ---------- Colour: text ---------- */
+  --text:           light-dark(#23201D, #EDE6DD);
+  --text-muted:     light-dark(#635B53, #A89F95);
+  --link:           light-dark(#9E4632, #E8957A);
+  --link-hover:     light-dark(#7F3524, #F2B29C);
+
+  /* ---------- Colour: the one accent (coral, from a sunrise; answer 5) ---------- */
+  --accent:         light-dark(#B4513A, #E8957A);   /* the "Unterricht" and "Probestunde anfragen" buttons */
+  --accent-hover:   light-dark(#9E4632, #EFA58D);
+  --on-accent:      light-dark(#FFF8F3, #23130D);   /* text on the accent */
+
+  /* ---------- Colour: lines and focus ---------- */
+  --line:           light-dark(#8F857A, #776F67);   /* borders of buttons and fields (3:1) */
+  --focus:          light-dark(#B4513A, #F0A68C);   /* the focus ring */
+
+  /* ---------- Colour: form states (never colour alone: always text and an icon) ---------- */
+  --error:          light-dark(#A3163F, #FF7A98);   /* crimson, clearly apart from the coral */
+  --error-bg:       light-dark(#F0E0DC, #362526);
+  --success:        light-dark(#2C6B44, #86C79B);
+  --success-bg:     light-dark(#E7E7DD, #282E27);
+
+  /* ---------- Type ---------- */
+  --font-body:      "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display:   "Newsreader", Georgia, "Times New Roman", serif;
+
+  --fw-regular:     400;
+  --fw-display:     500;   /* Newsreader headings */
+  --fw-semibold:    600;   /* buttons, h3, labels */
+
+  /* Fluid sizes from 360 px to 1440 px viewport width */
+  --fs-small:       0.875rem;                                    /* 14 px: footer, captions */
+  --fs-kicker:      clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem); /* 13–14 px, capitals with tracking */
+  --fs-body:        1.0625rem;                                   /* 17 px */
+  --fs-lead:        clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);   /* 17–19 px */
+  --fs-h3:          clamp(1.1875rem, 1.125rem + 0.3vw, 1.375rem);/* 19–22 px, Source Sans 3 */
+  --fs-h2:          clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);      /* 28–40 px, Newsreader */
+  --fs-h1:          clamp(2.25rem, 1.75rem + 2.6vw, 3.75rem);    /* 36–60 px, Newsreader: subpage titles */
+  --fs-display:     clamp(3rem, 1.75rem + 6.2vw, 7rem);          /* 50–112 px, Newsreader: the start page name */
+
+  --lh-display:     0.95;
+  --lh-heading:     1.15;
+  --lh-ui:          1.2;
+  --lh-body:        1.6;
+  --tracking-display: -0.02em;
+  --tracking-kicker:  0.16em;
+  --measure:        65ch;  /* longest text line (brief §6.3: 65–75 characters) */
+
+  /* ---------- Space (4 px steps, then fluid) ---------- */
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-section:  clamp(3rem, 2rem + 4vw, 6rem);       /* between page sections */
+  --pad:            clamp(1.25rem, 4.5vw, 3.5rem);       /* page edge, 20–56 px */
+  --gap-columns:    clamp(3rem, 7vw, 7.5rem);            /* text column and photo column */
+  --content-max:    80rem;                               /* 1280 px */
+
+  /* ---------- Shape ---------- */
+  --radius-1: 4px;    /* buttons, fields, photos: crisp, like a printed page */
+  --radius-2: 6px;    /* small icon controls, menu items */
+  --radius-3: 10px;   /* menu panels */
+  --control-h:      3.5rem;   /* 56 px: the start buttons and form buttons */
+  --tap-min:        2.75rem;  /* 44 px: the smallest touch target (report D.4) */
+  --shadow-photo:   0 0 0 1px var(--hairline), 0 30px 60px -30px var(--shadow-color);
+  --shadow-menu:    0 16px 40px -8px var(--shadow-color);
+
+  /* ---------- Focus ring ---------- */
+  --focus-width:    2px;
+  --focus-offset:   3px;
+
+  /* ---------- Motion (brief §6.6) ---------- */
+  --dur-fast:       160ms;   /* hover and focus */
+  --dur-base:       200ms;   /* menus opening */
+  --ease-out:       cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+  }
+}

@@ -4,3 +4,9 @@
 	X-Content-Type-Options: nosniff
 	Referrer-Policy: no-referrer
 	Permissions-Policy: camera=(), microphone=(), geolocation=()
+# BEGIN D7 review (written by design\2026-12-19_21-11_Claude_JackyDrums_D7_Make_Review.ps1; remove with the folder after D7)
+/entwurf-2982hx68/*
+	! Content-Security-Policy
+	Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-4SS4+/ktv3nWgNyxxZfwoZ+wKrOxLmh8TGJFZTQ6qO4=' 'sha256-I/7EAgV1cqO5eYvtwhCx8FfxRhylIfswSYSMQ4Se1W4=' 'sha256-tHw9a0nAisNOoBMHGXKcMhWvaIVe9jcu4aNZnAFe8PQ=' 'sha256-x6GWEgJPtsDPCJDuAoso+hFlGr76O02x5ZnZdl5VuS0='; style-src 'self' 'sha256-44V151CLt+WN7JV1ggzuCAebh+gS2eUZj2I3hsbcz68=' 'sha256-xjye6bu3/6kv68RN6qMeKCm0AvSTaMOkkr6PCkfzq3Q='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+	X-Robots-Tag: noindex, nofollow
+# END D7 review

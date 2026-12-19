@@ -1,0 +1,15 @@
+/* D7 review entry page. Made by 2026-12-19_21-11_Claude_JackyDrums_D7_Make_Review.ps1. Values from the D3 tokens. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--font-body); }
+.review { max-width: 38rem; margin: 0 auto; padding: 48px 20px 64px; }
+.kicker { margin: 0 0 12px; color: var(--text-muted); font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+h1 { margin: 0 0 20px; font: var(--fw-display) clamp(2rem, 6vw, 2.75rem)/1.1 var(--font-display); }
+h2 { margin: 40px 0 12px; font: 600 1.25rem/1.3 var(--font-body); }
+p { margin: 0 0 12px; }
+.notes { margin: 16px 0 0; padding-left: 1.2em; }
+.notes li { margin: 6px 0; }
+.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.links a { display: block; padding: 14px 16px; border: 1px solid var(--hairline); border-radius: var(--radius-2); background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
+.links a:hover { border-color: var(--accent); }
+.links a:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+.small { margin-top: 32px; color: var(--text-muted); font-size: .875rem; }

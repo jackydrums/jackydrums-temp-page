@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jacky Drums – Design tokens (D3, direction B)</title>
+<script>
+  /* Same theme start as the site: dark by default (P2), a saved choice wins; ?theme= for screenshots. */
+  (function () {
+    var ok = { dark: 1, light: 1, system: 1 }, t = 'dark';
+    try { var s = localStorage.getItem('jd-theme'); if (ok[s]) t = s; } catch (e) {}
+    var q = new URLSearchParams(location.search).get('theme'); if (ok[q]) t = q;
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="preload" href="fonts/newsreader-latin-opsz72-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="2026-12-19_15-38_Claude_JackyDrums_Tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; color: var(--text); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body);
+    background: radial-gradient(ellipse 130% 380px at 50% -90px, var(--band), transparent 78%) no-repeat, var(--bg); }
+  :focus-visible, .is-focus { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+  a { color: var(--link); text-underline-offset: 3px; } a:hover { color: var(--link-hover); }
+  code { font: 600 0.8125rem/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  svg { display: block; }
+  .wrap { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--pad); }
+
+  .kicker { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); font: var(--fw-semibold) var(--fs-kicker)/1.2 var(--font-body); letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--text-muted); }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: var(--accent); }
+  h1 { margin: 0 0 var(--space-3); font: var(--fw-display) var(--fs-h1)/var(--lh-heading) var(--font-display); letter-spacing: var(--tracking-display); }
+  h2 { margin: 0 0 var(--space-5); font: var(--fw-display) var(--fs-h2)/var(--lh-heading) var(--font-display); }
+  h3 { margin: 0 0 var(--space-3); font: var(--fw-semibold) var(--fs-h3)/var(--lh-heading) var(--font-body); }
+  .lead { max-width: var(--measure); margin: 0; font-size: var(--fs-lead); color: var(--text-muted); }
+
+  .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-5); padding-block: var(--space-7) var(--space-6); }
+  .seg { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-3); }
+  .seg button { min-height: var(--tap-min); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-2); background: transparent; color: var(--text); font: var(--fw-semibold) var(--fs-body)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+  .seg button:hover { background: var(--hover); }
+  .seg button[aria-pressed="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+
+  section { padding-block: var(--space-section) 0; }
+  section + section { margin-top: var(--space-section); border-top: 1px solid var(--hairline); }
+  .note { max-width: var(--measure); margin: calc(-1 * var(--space-3)) 0 var(--space-5); color: var(--text-muted); }
+
+  /* Colours */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-4); }
+  .sw { overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-3); background: var(--surface); }
+  .chip { display: grid; place-items: center; height: 72px; background: var(--bg); border-bottom: 1px solid var(--hairline); font: var(--fw-display) 2rem/1 var(--font-display); }
+  .sw-body { display: grid; gap: 2px; padding: var(--space-3) var(--space-4) var(--space-4); }
+  .sw-body .val { font: 600 0.8125rem/1.3 ui-monospace, Consolas, monospace; color: var(--text-muted); }
+  .sw-body .use { font-size: var(--fs-small); color: var(--text-muted); }
+
+  /* Contrast table */
+  .summary { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-4); border-radius: var(--radius-2); font-weight: var(--fw-semibold); }
+  .summary.pass { background: var(--success-bg); color: var(--success); }
+  .summary.fail { background: var(--error-bg); color: var(--error); }
+  .table-scroll { max-width: 760px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  @media (max-width: 600px) { th, td { padding: 6px 8px; } }
+  th, td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--hairline); text-align: left; }
+  th { color: var(--text-muted); font-weight: var(--fw-semibold); }
+  td.num { font-variant-numeric: tabular-nums; }
+  td .ok { color: var(--success); font-weight: var(--fw-semibold); }
+  td .no { color: var(--error); font-weight: var(--fw-semibold); }
+  .pair { display: inline-block; padding: 1px 8px; border-radius: var(--radius-1); border: 1px solid var(--hairline); font-weight: var(--fw-semibold); }
+
+  /* Type */
+  .spec { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: var(--space-2) var(--space-5); align-items: baseline; padding-block: var(--space-4); border-bottom: 1px solid var(--hairline); }
+  .spec .meta { display: grid; gap: 2px; color: var(--text-muted); font-size: var(--fs-small); }
+  .spec p { margin: 0; overflow-wrap: anywhere; }
+  .t-display { font: var(--fw-display) var(--fs-display)/var(--lh-display) var(--font-display); letter-spacing: var(--tracking-display); }
+  .t-h1 { font: var(--fw-display) var(--fs-h1)/var(--lh-heading) var(--font-display); letter-spacing: var(--tracking-display); }
+  .t-h2 { font: var(--fw-display) var(--fs-h2)/var(--lh-heading) var(--font-display); }
+  .t-h3 { font: var(--fw-semibold) var(--fs-h3)/var(--lh-heading) var(--font-body); }
+  .t-lead { font-size: var(--fs-lead); max-width: var(--measure); }
+  .t-body { max-width: var(--measure); hyphens: auto; }
+  .t-small { font-size: var(--fs-small); color: var(--text-muted); }
+  .t-kicker { font: var(--fw-semibold) var(--fs-kicker)/1.2 var(--font-body); letter-spacing: var(--tracking-kicker); text-transform: uppercase; color: var(--text-muted); }
+  @media (max-width: 600px) { .spec { grid-template-columns: 1fr; } }
+
+  /* Space */
+  .space-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 70px; gap: var(--space-4); align-items: center; padding-block: 6px; }
+  .bar { height: 14px; background: var(--accent); border-radius: 2px; max-width: 100%; }
+  .px { color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+  @media (max-width: 600px) { .space-row { grid-template-columns: 124px minmax(0, 1fr) 56px; gap: var(--space-3); } }
+
+  /* Shape, controls, focus, form states */
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); align-items: start; }
+  .stack { display: grid; gap: var(--space-3); max-width: 380px; }
+  .btn { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--control-h); padding: 0 18px 0 22px; border: 1px solid transparent; border-radius: var(--radius-1); font: var(--fw-semibold) var(--fs-body)/var(--lh-ui) var(--font-body); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-quiet { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn-quiet:hover { background: var(--hover); border-color: var(--text); }
+  .field { display: grid; gap: var(--space-2); }
+  .field .label { font-weight: var(--fw-semibold); }
+  .field input { min-height: var(--tap-min); padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-1); background: var(--surface); color: var(--text); font: inherit; }
+  .field input::placeholder { color: var(--text-muted); opacity: 1; }
+  .field input[aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+  .hint-error { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--error); font-size: var(--fs-small); font-weight: var(--fw-semibold); }
+  .hint-error svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+  .msg { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-1); border: 1px solid; }
+  .msg svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+  .msg p { margin: 0; color: var(--text); }
+  .msg-error { background: var(--error-bg); border-color: var(--error); }
+  .msg-error svg { color: var(--error); }
+  .msg-success { background: var(--success-bg); border-color: var(--success); }
+  .msg-success svg { color: var(--success); }
+  .radii { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .radii div { display: grid; place-items: center; width: 96px; height: 72px; border: 1px solid var(--line); background: var(--surface); font-size: var(--fs-small); color: var(--text-muted); text-align: center; line-height: 1.3; }
+  dl.motion { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-5); margin: 0; }
+  dl.motion dt { font-weight: var(--fw-semibold); } dl.motion dd { margin: 0; color: var(--text-muted); }
+
+  footer { padding-block: var(--space-section) var(--space-7); color: var(--text-muted); font-size: var(--fs-small); }
+  #probe { position: absolute; visibility: hidden; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="sheet-head">
+    <div>
+      <p class="kicker">D3 · direction B “Studio”</p>
+      <h1>Design tokens</h1>
+      <p class="lead">Colours, type, space, shape, focus and motion for jackydrums.de. Use the switch to see both themes. The file: <code>2026-12-19_15-38_Claude_JackyDrums_Tokens.css</code></p>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-set="dark">Dark</button>
+      <button type="button" data-set="light">Light</button>
+      <button type="button" data-set="system">System</button>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-colour" style="padding-top: 0">
+      <h2 id="h-colour">Colours</h2>
+      <p class="note">One accent: coral, from a sunrise. Values show the active theme.</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section aria-labelledby="h-contrast">
+      <h2 id="h-contrast">Contrast (WCAG 2.2 AA)</h2>
+      <p class="note">Calculated in this page for the active theme. Text needs 4.5:1. Lines, the focus ring and the button shape need 3:1. Switch the theme to check the other one.</p>
+      <p class="summary" id="summary"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="h-contrast">
+        <table>
+          <thead><tr><th scope="col">Pair</th><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">Needs</th><th scope="col">Result</th></tr></thead>
+          <tbody id="contrast-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-type">
+      <h2 id="h-type">Type</h2>
+      <p class="note">Newsreader for the big headings, Source Sans 3 for everything else. Two families, two files, 84 KB. Sizes grow from 360 px to 1440 px screen width.</p>
+      <div class="spec"><div class="meta"><code>--fs-display</code><span data-size="--fs-display"></span></div><p class="t-display" lang="de">Jacky Drums</p></div>
+      <div class="spec"><div class="meta"><code>--fs-h1</code><span data-size="--fs-h1"></span></div><p class="t-h1" lang="de">Unterricht</p></div>
+      <div class="spec"><div class="meta"><code>--fs-h2</code><span data-size="--fs-h2"></span></div><p class="t-h2" lang="de">So läuft eine Probestunde ab</p></div>
+      <div class="spec"><div class="meta"><code>--fs-h3</code><span data-size="--fs-h3"></span></div><p class="t-h3" lang="de">Für Kinder, Jugendliche und Erwachsene</p></div>
+      <div class="spec"><div class="meta"><code>--fs-kicker</code><span data-size="--fs-kicker"></span></div><p class="t-kicker" lang="de">Schlagzeugunterricht</p></div>
+      <div class="spec"><div class="meta"><code>--fs-lead</code><span data-size="--fs-lead"></span></div><p class="t-lead" lang="de">Schlagzeug lernen – in deinem Tempo. Für Kinder, Jugendliche und Erwachsene, auch ganz ohne Vorkenntnisse.</p></div>
+      <div class="spec"><div class="meta"><code>--fs-body</code><span data-size="--fs-body"></span></div><p class="t-body" lang="de">In der Probestunde lernst du das Schlagzeug kennen. Wir spielen einen ersten einfachen Groove, und du merkst schnell, ob es dir Spaß macht. Danach sprechen wir über deine Ziele. Lange Wörter wie Datenschutzerklärung, Schlagzeugunterricht und Probestundenanfrage brechen sauber um.</p></div>
+      <div class="spec"><div class="meta"><code>--fs-small</code><span data-size="--fs-small"></span></div><p class="t-small" lang="de">Impressum · Datenschutz · Preis auf Anfrage</p></div>
+    </section>
+
+    <section aria-labelledby="h-space">
+      <h2 id="h-space">Space</h2>
+      <p class="note">Steps of 4 px, then three fluid values for the page layout.</p>
+      <div id="space-rows"></div>
+    </section>
+
+    <section aria-labelledby="h-shape">
+      <h2 id="h-shape">Shape, controls, focus and form states</h2>
+      <div class="demo-grid">
+        <div>
+          <h3>Buttons (radius 1, 56 px high)</h3>
+          <div class="stack" lang="de">
+            <button class="btn btn-primary" type="button">Unterricht<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="btn btn-quiet" type="button">Persönliches<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button class="btn btn-primary is-focus" type="button">Focus ring (shown on purpose)</button>
+          </div>
+        </div>
+        <div>
+          <h3>Fields</h3>
+          <div class="stack" lang="de">
+            <label class="field"><span class="label">Name</span><input type="text" placeholder="Dein Name" autocomplete="off"></label>
+            <label class="field"><span class="label">E-Mail</span><input type="email" value="jacky@" aria-invalid="true" aria-describedby="err-1" autocomplete="off">
+              <span class="hint-error" id="err-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>Bitte gib eine gültige E-Mail-Adresse ein.</span></label>
+          </div>
+        </div>
+        <div>
+          <h3>Messages</h3>
+          <div class="stack" lang="de">
+            <div class="msg msg-error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><p><strong>Das hat nicht geklappt.</strong> Deine Nachricht wurde nicht gesendet. Bitte versuche es noch einmal.</p></div>
+            <div class="msg msg-success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg><p><strong>Danke!</strong> Deine Anfrage ist angekommen.</p></div>
+          </div>
+        </div>
+        <div>
+          <h3>Corners</h3>
+          <div class="radii">
+            <div style="border-radius: var(--radius-1)">radius-1<br>4 px</div>
+            <div style="border-radius: var(--radius-2)">radius-2<br>6 px</div>
+            <div style="border-radius: var(--radius-3)">radius-3<br>10 px</div>
+          </div>
+          <h3 style="margin-top: var(--space-6)">Motion</h3>
+          <dl class="motion">
+            <dt><code>--dur-fast</code></dt><dd>160 ms: hover and focus</dd>
+            <dt><code>--dur-base</code></dt><dd>200 ms: menus</dd>
+            <dt><code>--ease-out</code></dt><dd>soft stop</dd>
+            <dt>Reduced motion</dt><dd>all durations become 0 ms</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Not final until it is checked against Jacky's logo (brief §6.7). Dark is the default (owner decision P2).</footer>
+</div>
+<span id="probe"></span>
+
+<script>
+  (function () {
+    var root = document.documentElement, probe = document.getElementById('probe');
+
+    var COLOURS = [
+      ['--bg', 'Page background', 'fill'], ['--surface', 'Cards, menus, fields', 'fill'], ['--band', 'Sunrise hint at the top', 'fill'],
+      ['--hairline', 'Dividers, photo edge', 'fill'], ['--text', 'Text', 'text'], ['--text-muted', 'Second text, captions', 'text'],
+      ['--link', 'Links', 'text'], ['--accent', 'Main buttons', 'fill'], ['--accent-hover', 'Main buttons, hover', 'fill'],
+      ['--on-accent', 'Text on the accent', 'on'], ['--line', 'Button and field borders', 'fill'], ['--focus', 'Focus ring', 'fill'],
+      ['--error', 'Error text and border', 'text'], ['--error-bg', 'Error message box', 'fill'],
+      ['--success', 'Success text and border', 'text'], ['--success-bg', 'Success message box', 'fill']
+    ];
+    var PAIRS = [
+      ['--text', '--bg', 4.5], ['--text', '--surface', 4.5], ['--text', 'band', 4.5],
+      ['--text-muted', '--bg', 4.5], ['--text-muted', '--surface', 4.5], ['--text-muted', 'band', 4.5],
+      ['--link', '--bg', 4.5], ['--link', '--surface', 4.5], ['--link-hover', '--bg', 4.5],
+      ['--on-accent', '--accent', 4.5], ['--on-accent', '--accent-hover', 4.5],
+      ['--error', '--bg', 4.5], ['--error', '--surface', 4.5], ['--error', '--error-bg', 4.5], ['--text', '--error-bg', 4.5],
+      ['--success', '--bg', 4.5], ['--success', '--success-bg', 4.5], ['--text', '--success-bg', 4.5],
+      ['--line', '--bg', 3], ['--line', '--surface', 3], ['--accent', '--bg', 3], ['--focus', '--bg', 3], ['--focus', '--surface', 3]
+    ];
+    var SPACES = ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5', '--space-6', '--space-7', '--space-8', '--space-9', '--space-section', '--pad', '--gap-columns'];
+
+    function rgba(token) {
+      probe.style.color = 'var(' + token + ')';
+      var m = getComputedStyle(probe).color.match(/rgba?\(([^)]+)\)/);
+      var n = m ? m[1].split(/[\s,\/]+/).filter(Boolean).map(Number) : [0, 0, 0, 1];
+      return { r: n[0], g: n[1], b: n[2], a: n.length > 3 ? n[3] : 1 };
+    }
+    function over(top, base) {
+      return { r: top.r * top.a + base.r * (1 - top.a), g: top.g * top.a + base.g * (1 - top.a), b: top.b * top.a + base.b * (1 - top.a), a: 1 };
+    }
+    function colour(token) { return token === 'band' ? over(rgba('--band'), rgba('--bg')) : over(rgba(token), rgba('--bg')); }
+    function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    function lum(c) { return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b); }
+    function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function hex(c) { return '#' + [c.r, c.g, c.b].map(function (v) { return Math.round(v).toString(16).padStart(2, '0'); }).join('').toUpperCase(); }
+    function value(token) { var c = rgba(token); return c.a < 1 ? hex(c) + ' / ' + Math.round(c.a * 100) + '%' : hex(c); }
+    function px(prop, token) { probe.style[prop] = 'var(' + token + ')'; var v = getComputedStyle(probe)[prop]; probe.style[prop] = ''; return Math.round(parseFloat(v) * 10) / 10 + ' px'; }
+    function label(t) { return t === 'band' ? 'band over bg' : t.replace(/^--/, ''); }
+
+    function render() {
+      var sw = document.getElementById('swatches'); sw.innerHTML = '';
+      COLOURS.forEach(function (c) {
+        var d = document.createElement('div'); d.className = 'sw';
+        /* Transparent tokens (band, hairline) are shown over the page background, as on the page. */
+        var chip = c[2] === 'fill' ? '<div class="chip" style="background: linear-gradient(var(' + c[0] + '), var(' + c[0] + ')), var(--bg)"></div>'
+          : c[2] === 'on' ? '<div class="chip" style="background: var(--accent); color: var(--on-accent)">Aa</div>'
+          : '<div class="chip" style="color: var(' + c[0] + ')">Aa</div>';
+        d.innerHTML = chip + '<div class="sw-body"><code>' + c[0] + '</code><span class="val">' + value(c[0]) + '</span><span class="use">' + c[1] + '</span></div>';
+        sw.appendChild(d);
+      });
+
+      var rows = document.getElementById('contrast-rows'); rows.innerHTML = ''; var fails = 0;
+      PAIRS.forEach(function (p) {
+        var fg = colour(p[0]), bg = colour(p[1]), r = ratio(fg, bg), ok = r >= p[2];
+        if (!ok) fails++;
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><span class="pair" style="color:' + hex(fg) + ';background:' + hex(bg) + '">Aa</span></td><td><code>' + label(p[0]) + '</code></td><td><code>' + label(p[1]) + '</code></td><td class="num">' + r.toFixed(2) + ':1</td><td class="num">' + p[2] + ':1</td><td>' + (ok ? '<span class="ok">Pass</span>' : '<span class="no">Fail</span>') + '</td>';
+        rows.appendChild(tr);
+      });
+      var dark = lum(rgba('--bg')) < 0.2, s = document.getElementById('summary');
+      s.className = 'summary ' + (fails ? 'fail' : 'pass');
+      s.textContent = (fails ? fails + ' of ' + PAIRS.length + ' pairs fail' : 'All ' + PAIRS.length + ' pairs pass') + ' in ' + (dark ? 'Dark' : 'Light');
+
+      document.querySelectorAll('[data-size]').forEach(function (el) { el.textContent = px('fontSize', el.dataset.size); });
+      var sr = document.getElementById('space-rows'); sr.innerHTML = '';
+      SPACES.forEach(function (t) {
+        var row = document.createElement('div'); row.className = 'space-row';
+        row.innerHTML = '<code>' + t + '</code><span class="bar" style="width: var(' + t + ')"></span><span class="px">' + px('width', t) + '</span>';
+        sr.appendChild(row);
+      });
+      document.querySelectorAll('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === root.dataset.theme)); });
+    }
+
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.dataset.theme = b.dataset.set;
+        try { localStorage.setItem('jd-theme', b.dataset.set); } catch (e) {}
+        render();
+      });
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+    window.addEventListener('resize', function () { clearTimeout(render.t); render.t = setTimeout(render, 150); });
+    document.fonts.ready.then(render);
+    render();
+  })();
+</script>
+</body>
+</html>
