@@ -5,8 +5,10 @@
   // machine logged in to another Cloudflare account fails instead of landing there.
   "account_id": "841af27d8aaa2ccb4ec037907826e85b",
   "compatibility_date": "2026-12-19",
-  // workers.dev stays on until jackydrums.de serves the page (then set it to false).
-  "workers_dev": true,
+  // jackydrums.de serves the page, so the workers.dev address is off.
+  // The Custom Domains (jackydrums.de, www) are managed in the dashboard, not here:
+  // the Workers Builds token cannot change DNS.
+  "workers_dev": false,
   // No extra public URL per uploaded version.
   "preview_urls": false,
   // Static assets only: no Worker script ("main").
