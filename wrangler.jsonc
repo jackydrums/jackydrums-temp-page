@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "jackydrums-temp-page",
+  // The dedicated JackyDrums Cloudflare account. Pinned so that a deploy from a
+  // machine logged in to another Cloudflare account fails instead of landing there.
+  "account_id": "841af27d8aaa2ccb4ec037907826e85b",
+  "compatibility_date": "2026-12-19",
+  // Static assets only: no Worker script ("main").
+  "assets": {
+    "directory": "./public/"
+  }
+}
